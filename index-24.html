@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive English Wajib study guide for Unit 1 Big Decisions and Unit 2 A Hard Life.">
+<title>English Wajib | Unit 1 & 2</title>
+<style>
+:root{--ink:#20243a;--muted:#68708b;--paper:#fffdfb;--pink:#f5c8d8;--rose:#bd6689;--lav:#e8e1ff;--purple:#7665b5;--gold:#f2d48b;--line:#eee8e5;--white:#fff;--shadow:0 18px 50px #39304a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf7f5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+header{position:sticky;top:0;z-index:20;background:#fffdf4ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;letter-spacing:.04em;color:var(--purple)}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{color:var(--ink);text-decoration:none;padding:8px 13px;border-radius:999px;font-size:.9rem;font-weight:700}.navlinks a:hover,.navlinks a.active{background:var(--lav);color:#574a92}
+main{max-width:1120px;margin:auto;padding:28px 22px 70px}.hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(28px,6vw,66px);background:linear-gradient(120deg,#f8dce5,#eee8ff 65%,#fff0d2);box-shadow:var(--shadow);min-height:340px}.hero:after{content:"✦";position:absolute;right:8%;top:7%;font-size:9rem;color:#fff9;transform:rotate(12deg)}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:900;color:#8d5c81}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;max-width:720px;margin:12px 0}.hero p{max-width:620px;color:#55516a;font-size:1.08rem}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.pill{background:#ffffffb8;border:1px solid #fff;padding:8px 13px;border-radius:999px;font-size:.85rem;font-weight:700}.student-fields{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.student-fields label{font-size:.85rem;font-weight:800;color:#655a78}.student-fields input{display:block;margin-top:4px;border:1px solid #d8cde0;border-radius:10px;padding:9px 11px;background:#fff9;min-width:190px;color:var(--ink)}
+.section{margin-top:58px;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.kicker{color:var(--rose);font-size:.75rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.section h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:5px 0}.sub{color:var(--muted);margin:0}.unit-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.tab{border:0;padding:12px 18px;border-radius:14px;background:#eeeaf6;color:#5b5274;font-weight:800;cursor:pointer}.tab.active{background:var(--purple);color:white}.unit-panel{display:none}.unit-panel.active{display:block}.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.topic-card{background:#fff;border-radius:22px;padding:23px;border:1px solid var(--line)}.topic-card h3{margin:0 0 8px}.tag{display:inline-block;background:#f9e8ee;color:#9b5272;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:900;margin-bottom:10px}.purple-tag{background:#eeeaff;color:#6554a0}.formula{background:#f8f5ff;border-left:4px solid var(--purple);padding:12px 15px;border-radius:0 12px 12px 0;margin:12px 0;font-family:ui-monospace,monospace;overflow-wrap:anywhere}.examples{padding-left:20px;margin:8px 0}.examples li{margin:5px 0}.vocab{width:100%;border-collapse:collapse;margin-top:12px}.vocab th,.vocab td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}.vocab th{color:#695b93;background:#f8f5ff}.vocab td:first-child{font-weight:800}.note{background:#fff6df;border:1px solid #f3e2b5;padding:14px 16px;border-radius:14px;color:#655536;margin-top:15px}.skill-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skill{padding:16px;border-radius:16px;background:#f8f6fc}.skill b{display:block;color:#66569e;margin-bottom:4px}.quiz-wrap{background:linear-gradient(135deg,#f0eaff,#fff1f5);padding:clamp(20px,4vw,35px);border-radius:26px}.question{background:white;border:1px solid #eee7f0;border-radius:16px;padding:17px;margin:13px 0}.question p{font-weight:800;margin:0 0 10px}.options{display:grid;gap:7px}.options label{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#faf9fc;cursor:pointer}.options label:hover{background:#f1edfb}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:900;background:var(--purple);color:white;cursor:pointer}.btn.secondary{background:#fff;color:#65569a;border:1px solid #d9d0f1}.btn:hover{filter:brightness(.96)}#result{margin-top:15px;font-weight:900;font-size:1.1rem}.correct{color:#217a54}.incorrect{color:#b34f64}.footer{text-align:center;color:var(--muted);padding:35px 10px 10px;font-size:.9rem}
+@media(max-width:720px){.nav{align-items:flex-start;flex-direction:column}.navlinks{width:100%}.navlinks a{padding:7px 10px}.grid,.skill-list{grid-template-columns:1fr}.hero:after{font-size:5rem;right:4%}.section-head{align-items:flex-start;flex-direction:column}.vocab{font-size:.9rem}.vocab th,.vocab td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+  <div class="brand">✦ ENGLISH NOTES</div>
+  <div class="navlinks">
+    <a href="#home">Home</a><a href="#units">Units</a><a href="#skills">Skills</a><a href="#quiz">Quiz</a>
+  </div>
+</nav></header>
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">Bahasa Inggris Wajib · Digital Study Guide</div>
+  <h1>Learn with<br>confidence.</h1>
+  <p>Explore the themes, grammar, vocabulary, and reading skills from <b>Unit 1: Big Decisions</b> and <b>Unit 2: A Hard Life</b>. Read, practise, and check what you have learned.</p>
+  <div class="hero-meta"><span class="pill">📘 Unit 1 · Big Decisions</span><span class="pill">📗 Unit 2 · A Hard Life</span><span class="pill">✨ Interactive quiz</span></div>
+  <div class="student-fields">
+    <label>Class<input type="text" placeholder="Write your class"></label>
+    <label>Group / Student name(s)<input type="text" placeholder="Write your name(s)"></label>
+  </div>
+</section>
+
+<section class="section" id="units">
+ <div class="section-head"><div><div class="kicker">Study materials</div><h2>Explore the units</h2><p class="sub">Choose a unit to open its learning notes.</p></div></div>
+ <div class="unit-tabs" role="tablist">
+  <button class="tab active" data-unit="unit1">01 · Big Decisions</button>
+  <button class="tab" data-unit="unit2">02 · A Hard Life</button>
+ </div>
+ <div class="unit-panel active" id="unit1">
+  <div class="card">
+   <span class="tag">UNIT 1 · BIG DECISIONS</span>
+   <h3>Making choices about the future</h3>
+   <p>The unit introduces choices people may make after finishing school, such as travelling, continuing education, starting a business, finding a job, volunteering, or spending time on hobbies. The reading page includes a blog discussion about plans and decisions after school.</p>
+   <p><b>Communicative focus:</b> talking about plans, possibilities, intentions, and decisions; understanding people's opinions and reasons.</p>
+  </div>
+  <div class="section">
+   <div class="section-head"><div><div class="kicker">Grammar focus</div><h2>Present & future forms</h2><p class="sub">Study support based on the unit's visible present-tense review and future-planning theme.</p></div></div>
+   <div class="grid">
+    <article class="topic-card"><span class="tag purple-tag">Present simple</span><h3>Habits, facts, routines</h3>
+     <div class="formula"> (+) S + V1(s/es) + O<br>(−) S + do/does + not + V1<br>(?) Do/Does + S + V1 ...?</div>
+     <p><b>Time markers:</b> always, usually, often, sometimes, every day.</p>
+     <ol class="examples"><li>She studies English every evening.</li><li>They do not travel every month.</li><li>Does he want to start a business?</li></ol>
+    </article>
+    <article class="topic-card"><span class="tag purple-tag">Present continuous</span><h3>Actions happening now / arrangements</h3>
+     <div class="formula"> (+) S + am/is/are + V-ing<br>(−) S + am/is/are + not + V-ing<br>(?) Am/Is/Are + S + V-ing ...?</div>
+     <p><b>Time markers:</b> now, right now, at the moment, today.</p>
+     <ol class="examples"><li>I am preparing for my final exams.</li><li>He is not working today.</li><li>Are they meeting the career adviser tomorrow?</li></ol>
+    </article>
+    <article class="topic-card"><span class="tag purple-tag">Will</span><h3>Predictions, instant decisions, offers</h3>
+     <div class="formula"> (+) S + will + V1<br>(−) S + will not (won't) + V1<br>(?) Will + S + V1 ...?</div>
+     <p><b>Common markers:</b> I think, probably, perhaps, tomorrow, next year.</p>
+     <ol class="examples"><li>I think she will become a good teacher.</li><li>We will not give up.</li><li>Will you help me with this project?</li></ol>
+    </article>
+    <article class="topic-card"><span class="tag purple-tag">Be going to</span><h3>Plans and intentions</h3>
+     <div class="formula"> (+) S + am/is/are + going to + V1<br>(−) S + am/is/are + not + going to + V1<br>(?) Am/Is/Are + S + going to + V1 ...?</div>
+     <p><b>Usage:</b> a plan or intention; a prediction based on present evidence.</p>
+     <ol class="examples"><li>They are going to apply to university.</li><li>I am not going to leave my studies.</li><li>Is Maya going to travel after graduation?</li></ol>
+    </article>
+   </div>
+  </div>
+  <div class="section">
+   <div class="section-head"><div><div class="kicker">Key vocabulary</div><h2>Choices & future plans</h2><p class="sub">Useful study words connected with the unit theme.</p></div></div>
+   <div class="card"><table class="vocab"><thead><tr><th>Word / phrase</th><th>Meaning</th><th>Context example</th></tr></thead><tbody>
+    <tr><td>decision</td><td>keputusan</td><td>Choosing a university is an important decision.</td></tr>
+    <tr><td>choice</td><td>pilihan</td><td>Everyone has a choice about their next step.</td></tr>
+    <tr><td>graduate</td><td>lulus</td><td>She hopes to graduate next year.</td></tr>
+    <tr><td>qualification</td><td>kualifikasi</td><td>This job requires a teaching qualification.</td></tr>
+    <tr><td>career</td><td>karier</td><td>He wants a career in science.</td></tr>
+    <tr><td>apply</td><td>melamar / mendaftar</td><td>I will apply for a college place.</td></tr>
+    <tr><td>university</td><td>universitas</td><td>My sister studies at a university.</td></tr>
+    <tr><td>volunteer</td><td>menjadi relawan</td><td>They volunteer at a local library.</td></tr>
+    <tr><td>business</td><td>bisnis / usaha</td><td>Her family runs a small business.</td></tr>
+    <tr><td>training</td><td>pelatihan</td><td>The company provides job training.</td></tr>
+    <tr><td>intention</td><td>niat</td><td>My intention is to continue studying.</td></tr>
+    <tr><td>opportunity</td><td>kesempatan</td><td>This course is a good opportunity.</td></tr>
+    <tr><td>hobby</td><td>hobi</td><td>He wants to spend more time on his hobby.</td></tr>
+    <tr><td>travel</td><td>bepergian</td><td>They plan to travel after school.</td></tr>
+    <tr><td>plan</td><td>rencana</td><td>Have you made a plan for next year?</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+
+ <div class="unit-panel" id="unit2">
+  <div class="card">
+   <span class="tag">UNIT 2 · A HARD LIFE</span>
+   <h3>Understanding hardship and history</h3>
+   <p>The textbook page introduces the topic through images and a reading about the slave trade. The visible activity asks readers to compare James Ramsay and Mary Prince and identify details about their lives and actions. The topic encourages historical reading and understanding people's experiences.</p>
+   <p><b>Communicative focus:</b> describing past events, understanding a person's life story, identifying specific information, and following a sequence of events.</p>
+   <div class="note"><b>Content note:</b> This unit discusses the historical injustice of slavery. The notes describe the topic respectfully and focus on historical understanding.</div>
+  </div>
+  <div class="section">
+   <div class="section-head"><div><div class="kicker">Grammar focus</div><h2>Narrative tenses & used to</h2><p class="sub">The Unit 2 objectives box identifies narrative tenses (review) and “used to”. The patterns below are study explanations.</p></div></div>
+   <div class="grid">
+    <article class="topic-card"><span class="tag purple-tag">Past simple</span><h3>Completed past events</h3>
+     <div class="formula"> (+) S + V2<br>(−) S + did not + V1<br>(?) Did + S + V1 ...?</div>
+     <p><b>Time markers:</b> yesterday, last year, in 1790, ago.</p>
+     <ol class="examples"><li>Mary Prince wrote about her experiences.</li><li>Ramsay did not remain silent.</li><li>Did the event change his life?</li></ol>
+    </article>
+    <article class="topic-card"><span class="tag purple-tag">Past continuous</span><h3>Action in progress in the past</h3>
+     <div class="formula"> (+) S + was/were + V-ing<br>(−) S + was/were + not + V-ing<br>(?) Was/Were + S + V-ing ...?</div>
+     <p><b>Common markers:</b> while, when, at that time.</p>
+     <ol class="examples"><li>People were travelling across the sea.</li><li>He was not working at that moment.</li><li>Were they discussing the event?</li></ol>
+    </article>
+    <article class="topic-card"><span class="tag purple-tag">Past perfect</span><h3>Earlier action before another past event</h3>
+     <div class="formula"> (+) S + had + V3<br>(−) S + had not + V3<br>(?) Had + S + V3 ...?</div>
+     <p><b>Common markers:</b> before, after, by the time, already.</p>
+     <ol class="examples"><li>She had finished the account before it was published.</li><li>They had not heard the news before.</li><li>Had he read the letter before he left?</li></ol>
+    </article>
+    <article class="topic-card"><span class="tag purple-tag">Used to</span><h3>Past habits or states that are no longer true</h3>
+     <div class="formula"> (+) S + used to + V1<br>(−) S + did not use to + V1<br>(?) Did + S + use to + V1 ...?</div>
+     <p><b>Usage:</b> repeated past habits or past situations that have changed.</p>
+     <ol class="examples"><li>People used to travel by sailing ship.</li><li>She did not use to live in this town.</li><li>Did he use to work near the harbour?</li></ol>
+    </article>
+   </div>
+  </div>
+  <div class="section">
+   <div class="section-head"><div><div class="kicker">Key vocabulary</div><h2>History & life stories</h2><p class="sub">Study words connected with the visible reading topic.</p></div></div>
+   <div class="card"><table class="vocab"><thead><tr><th>Word / phrase</th><th>Meaning</th><th>Context example</th></tr></thead><tbody>
+    <tr><td>hardship</td><td>kesulitan / penderitaan</td><td>The story describes hardship in the past.</td></tr>
+    <tr><td>slave trade</td><td>perdagangan budak</td><td>The article explains the history of the slave trade.</td></tr>
+    <tr><td>abolitionist</td><td>orang yang menentang perbudakan</td><td>An abolitionist campaigned against slavery.</td></tr>
+    <tr><td>slavery</td><td>perbudakan</td><td>Slavery is an important historical subject.</td></tr>
+    <tr><td>discrimination</td><td>diskriminasi</td><td>The text refers to discrimination.</td></tr>
+    <tr><td>experience</td><td>pengalaman</td><td>She shared her experience in a book.</td></tr>
+    <tr><td>escape</td><td>melarikan diri</td><td>The story tells of an attempt to escape.</td></tr>
+    <tr><td>separate</td><td>memisahkan</td><td>The family was separated.</td></tr>
+    <tr><td>owner</td><td>pemilik</td><td>The reading mentions local owners.</td></tr>
+    <tr><td>medical</td><td>medis</td><td>He helped people with medical problems.</td></tr>
+    <tr><td>minister</td><td>pendeta / pelayan agama</td><td>James Ramsay was a church minister.</td></tr>
+    <tr><td>publish</td><td>menerbitkan</td><td>Her life story became the subject of a book.</td></tr>
+    <tr><td>influence</td><td>pengaruh</td><td>The account had an influence on public opinion.</td></tr>
+    <tr><td>historical</td><td>bersejarah</td><td>We studied a historical event.</td></tr>
+    <tr><td>treatment</td><td>perlakuan</td><td>The text asks readers to consider people's treatment.</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="skills">
+ <div class="section-head"><div><div class="kicker">Learning toolkit</div><h2>Reading & listening skills</h2><p class="sub">The class notes list these skills for understanding spoken and written texts.</p></div></div>
+ <div class="skill-list">
+  <div class="skill"><b>Listening</b>Listen for specific information, implied meaning, speaker response, inferences, and the flow of a conversation.</div>
+  <div class="skill"><b>Reading</b>Identify the main idea, specific information, references, synonyms and antonyms, tone, feelings, attitude, conclusions, and opinions.</div>
+  <div class="skill"><b>Vocabulary</b>Use word choice, phrases, context clues, synonyms, and antonyms to work out meaning.</div>
+  <div class="skill"><b>Grammar</b>Notice tense, time markers, and sentence patterns to understand when events happen.</div>
+ </div>
+ <div class="note">Tip: When answering a reading question, find the sentence that supports your answer. For listening, pay attention to key words and the speaker's tone.</div>
+</section>
+
+<section class="section" id="quiz">
+ <div class="section-head"><div><div class="kicker">Check your understanding</div><h2>Quick practice quiz</h2><p class="sub">10 multiple-choice questions · 5 questions from each unit.</p></div></div>
+ <div class="quiz-wrap">
+  <form id="quizForm">
+   <div id="questions"></div>
+   <button class="btn" type="submit">Check my score</button>
+   <button class="btn secondary" type="button" id="resetBtn">Try again</button>
+   <div id="result" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+<div class="footer">Made for English Wajib learning · Unit 1: Big Decisions & Unit 2: A Hard Life<br><small>Check your class textbook for exact wording and any additional details from your teacher.</small></div>
+</main>
+<script>
+const quiz = [
+ {u:1,q:"Which sentence describes a plan or intention?",o:["I am going to study at university.","I studied yesterday.","I study every day.","I was studying at noon."],a:0,e:"Be going to is commonly used for plans and intentions."},
+ {u:1,q:"Choose the correct present simple sentence.",o:["She study every night.","She studies every night.","She studying every night.","She does studies every night."],a:1,e:"With he, she, or it, add -s/-es to the verb in the affirmative."},
+ {u:1,q:"Which time marker is commonly used with the present continuous?",o:["Two years ago","Every Monday","At the moment","In 1998"],a:2,e:"At the moment indicates an action happening now."},
+ {u:1,q:"Complete: I think they ____ pass the exam.",o:["will","are","did","have"],a:0,e:"Will + base verb can express a prediction."},
+ {u:1,q:"What does “qualification” mean in Indonesian?",o:["Perjalanan","Kualifikasi","Keputusan","Kesempatan"],a:1,e:"Qualification means kualifikasi or a recognised skill/credential."},
+ {u:2,q:"Which tense is commonly used for a completed event in the past?",o:["Present simple","Past simple","Future simple","Present continuous"],a:1,e:"Past simple describes completed past events."},
+ {u:2,q:"Complete: They ____ travelling when it started to rain.",o:["was","were","are","have"],a:1,e:"Past continuous uses was/were + verb-ing. With they, use were."},
+ {u:2,q:"Choose the correct past perfect form.",o:["had + V1","have + V2","had + V3","was + V3"],a:2,e:"Past perfect is formed with had + past participle (V3)."},
+ {u:2,q:"What does “used to” describe?",o:["A future prediction","A past habit or state that has changed","An action happening now","A command"],a:1,e:"Used to describes past habits or states that are no longer true."},
+ {u:2,q:"What is an abolitionist?",o:["A person who supported slavery","A person who campaigned to end slavery","A ship captain","A medical worker"],a:1,e:"An abolitionist opposed slavery and worked for its abolition."}
+];
+const host=document.getElementById('questions');
+function renderQuiz(){
+ host.innerHTML=quiz.map((q,i)=>`<div class="question"><p>${i+1}. <span class="tag ${q.u===1?'':'purple-tag'}">Unit ${q.u}</span> ${q.q}</p><div class="options">${q.o.map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"> <span>${v}</span></label>`).join('')}</div><div class="feedback" id="fb${i}"></div></div>`).join('');
+}
+renderQuiz();
+document.getElementById('quizForm').addEventListener('submit',e=>{
+ e.preventDefault();let score=0,answered=0;
+ quiz.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);const fb=document.getElementById(`fb${i}`);
+ if(chosen){answered++;if(Number(chosen.value)===q.a){score++;fb.innerHTML=`<span class="correct">✓ Correct.</span> ${q.e}`}else{fb.innerHTML=`<span class="incorrect">✗ Not quite.</span> Correct answer: <b>${q.o[q.a]}</b>. ${q.e}`}}
+ else{fb.innerHTML=`<span class="incorrect">Not answered.</span> Correct answer: <b>${q.o[q.a]}</b>. ${q.e}`}
+ });
+ document.getElementById('result').textContent=`Your score: ${score} / 10 · Answered: ${answered} / 10`;
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('quizForm').reset();document.querySelectorAll('.feedback').forEach(x=>x.innerHTML='');document.getElementById('result').textContent='';});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.unit-panel').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.unit).classList.add('active');
+}));
+</script>
+</body>
+</html>
